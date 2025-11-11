@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3, // the newest format that Chrome uses for extensions
+  "name": "Instagram Keyword Filter", // This is the name of your extension — the title people will see in Chrome.
+  "version": "1.0", 
+  "description": "Filters out Instagram posts containing specific keywords.",
+  "permissions": [
+    "storage", //lets the extension save and load data, like the list of blocked words.
+    "tabs" // lets it talk to or know about browser tabs, e.g. what tab you’re on.
+  ],
+  "action": {
+    "default_popup": "options.html" // This tells Chrome that when you click the extension’s icon (in the toolbar),
+                                     //it should open a popup window that shows the page options.html. That popup will probably let the user type in keywords they want to block.
+ },
+  "content_scripts": [
+    {
+      "matches": ["*://www.instagram.com/*"], //  This says: “Run the file content.js on all pages that match www.instagram.com.” 
+                                             // So whenever you open Instagram, Chrome automatically adds your JavaScript code (content.js) into the Instagram page.
+
+                                           // That script can look at Instagram posts and hide or remove posts that contain your chosen words.
+      "js": ["content.js"]
+    }
+  ],
+  "background": {
+    "service_worker": "background.js" // This defines the background script — a special file (background.js) that runs in the background (not inside a webpage).
+  }
+}
